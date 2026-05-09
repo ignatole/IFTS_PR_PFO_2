@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9; }
+        .container { 
+            background: white;
+            border: 1px solid #ccc; 
+            padding: 30px; 
+            display: inline-block; 
+            border-radius: 10px; 
+            text-align: left;
+            min-width: 400px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; text-align: center; margin-bottom: 30px; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 15px 0; border-bottom: 1px solid #eee; }
+        li:last-child { border-bottom: none; }
+        .titulo { font-weight: bold; color: #2c3e50; font-size: 1.1em; }
+        .descripcion { color: #7f8c8d; font-size: 0.9em; margin-top: 5px; }
+        .estado { display: inline-block; margin-top: 8px; font-size: 0.8em; padding: 3px 8px; border-radius: 12px; }
+        .estado.completada { background-color: #27ae60; color: white; }
+        .estado.pendiente { background-color: #f39c12; color: white; }
+        .tarea-completada .titulo, .tarea-completada .descripcion { text-decoration: line-through; color: #bdc3c7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Panel de Tareas de {{ username }}</h1>
+        
+        {% if tareas %}
+            <ul>
+            {% for tarea in tareas %}
+                <li class="{% if tarea.completada %}tarea-completada{% endif %}">
+                    <div class="titulo">{{ tarea.titulo }}</div>
+                    <div class="descripcion">{{ tarea.descripcion }}</div>
+                    {% if tarea.completada %}
+                        <span class="estado completada">Completada</span>
+                    {% else %}
+                        <span class="estado pendiente">Pendiente</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p style="text-align: center; color: #7f8c8d;">Aún no tienes tareas registradas.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
