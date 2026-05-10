@@ -27,31 +27,33 @@ Incluye autenticación con contraseñas hasheadas, persistencia en SQLite y un c
    ```
 
 ## Estructura del Proyecto
-* `app.py`: Archivo principal para ejecutar la API Flask
-* `routes.py`: Definición de los endpoints
-* `models.py`: Modelos de la base de datos (User y Tarea)
-* `auth_service.py` / `database.py`: Lógica de negocio y base de datos
-* `seeder.py`: Script para inicializar la base de datos con datos de prueba
-* `cliente.py`: Cliente en consola para interactuar con la API
-* `templates/`: Plantillas HTML (`tareas.html`)
+* `app/`: Paquete principal de la aplicación Flask (Backend)
+  * `__init__.py`: Inicialización de la app Flask
+  * `routes.py`: Definición de los endpoints
+  * `models.py`: Modelos de la base de datos (User y Tarea)
+  * `auth_service.py` / `database.py`: Lógica de negocio y base de datos
+  * `templates/`: Plantillas HTML (`tareas.html`)
+* `client/cliente.py`: Cliente en consola para interactuar con la API
+* `scripts/seeder.py`: Script para inicializar la base de datos con datos de prueba
+* `run.py`: Script principal para levantar el servidor
 * `instance/database.db`: Base de datos SQLite
 
 ## Ejecución
 1. **Inicializar la base de datos**:
    ```bash
-   python seeder.py
+   python scripts/seeder.py
    ```
    *(Este script genera usuarios y contraseñas aleatorias. ¡Anotalas!)*
 
 2. **Iniciar el servidor**:
    ```bash
-   python app.py
+   python run.py
    ```
    Servidor disponible en: http://127.0.0.1:5000
 
 3. **Cliente en consola**
 ```bash
-python cliente.py
+python client/cliente.py
 ```
 Opciones disponibles:
 1. Registrarse
@@ -105,3 +107,20 @@ SQLite (`instance/database.db`) mediante Flask-SQLAlchemy
 * Ideal para proyectos pequeños
 * Portátil (un solo archivo `.db`)
 * Integración directa con Python
+
+## Capturas de Pantalla
+
+### Inicialización de Base de Datos
+![Seeder](capturas/seeder.png)
+
+### Registro y Logeo
+![Registro y Logeo](capturas/registro_y_logeo.png)
+
+### Logeo Exitoso
+![Logeo Exitoso](capturas/logeo.png)
+
+### Logeo Inválido
+![Logeo Inválido](capturas/logeo_invalido.png)
+
+### Vista de Tareas
+![Vista de Tareas](capturas/tareas.png)

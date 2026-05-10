@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify, render_template
-from auth_service import registrar_usuario, validar_credenciales
+from .auth_service import registrar_usuario, validar_credenciales
 from functools import wraps
 
 bp = Blueprint('routes', __name__)

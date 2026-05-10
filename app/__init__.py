@@ -1,6 +1,5 @@
 from flask import Flask
-from database import db, init_db
-from routes import bp
+from .database import db, init_db
 
 app = Flask(__name__)
 
@@ -12,9 +11,5 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 
 # Registrar los Blueprints
+from .routes import bp
 app.register_blueprint(bp)
-
-if __name__ == '__main__':
-    # Inicializar la base de datos y correr el servidor en modo debug
-    init_db(app)
-    app.run(debug=True)

@@ -1,5 +1,5 @@
-from models import User
-from database import db
+from .models import User
+from .database import db
 
 def registrar_usuario(nombre, password):
     if not nombre or not nombre.strip():
